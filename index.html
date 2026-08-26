@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galinha Pro - Embrapa Raiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #1a2e1a; color: #e8f5e9; font-family: sans-serif; }
+        .card { background-color: #2d4a2d; border-radius: 12px; padding: 15px; margin-bottom: 10px; border-left: 5px solid #4caf50; }
+        input { color: black; padding: 8px; border-radius: 5px; width: 100%; margin-top: 5px; }
+        button { background-color: #4caf50; color: white; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body class="p-4">
+
+    <h1 class="text-2xl font-bold text-center mb-6 text-yellow-400">🐔 GALINHA PRO <br><span class="text-sm font-light text-white italic">Baseado no Conhecimento Embrapa</span></h1>
+
+    <!-- ABA 1: LANÇAMENTO DIÁRIO -->
+    <div class="card">
+        <h2 class="font-bold border-b border-green-700 mb-2">📊 REGISTRO DO DIA</h2>
+        <label>Quantos ovos colhidos hoje?</label>
+        <input type="number" id="ovos" placeholder="Ex: 45">
+        
+        <label class="mt-2 block">Quantas aves no lote?</label>
+        <input type="number" id="aves" value="50">
+        
+        <button onclick="calcularProducao()">ANALISAR PRODUÇÃO</button>
+        <div id="resultado" class="mt-3 font-bold text-yellow-300"></div>
+    </div>
+
+    <!-- ABA 2: MANEJO DE LUZ (RECOMENDAÇÃO EMBRAPA) -->
+    <div class="card">
+        <h2 class="font-bold border-b border-green-700 mb-2">💡 MANEJO DE LUZ</h2>
+        <p class="text-sm">A Embrapa recomenda 16h de luz total (Sol + Artificial) para pico de postura.</p>
+        <label class="mt-2 block">Horas de Sol hoje (aprox):</label>
+        <input type="number" id="sol" value="12">
+        <button onclick="calcularLuz()" style="background-color: #fbc02d; color: black;">CALCULAR LUZ EXTRA</button>
+        <div id="resLuz" class="mt-3 font-bold"></div>
+    </div>
+
+    <!-- ABA 3: SABEDORIA EMBRAPA (50 ANOS) -->
+    <div class="card">
+        <h2 class="font-bold border-b border-green-700 mb-2">📚 MANUAL RAIZ (EMBRAPA)</h2>
+        <ul class="text-sm space-y-2">
+            <li>✅ <b>Espaço:</b> Mínimo 1m² para cada 5 galinhas (dentro) e 3m² por galinha (piquete).</li>
+            <li>✅ <b>Água:</b> Uma galinha bebe 2x o que come. Água quente = menos ovos.</li>
+            <li>✅ <b>Troca de Lote:</b> A Embrapa 051 produz bem até 80-90 semanas.</li>
+            <li>✅ <b>Ninhos:</b> 1 ninho para cada 5 aves. Instale a 60cm do chão.</li>
+        </ul>
+    </div>
+
+    <script>
+        function calcularProducao() {
+            let ovos = document.getElementById('ovos').value;
+            let aves = document.getElementById('aves').value;
+            if(!ovos || !aves) return alert("Preencha os dados!");
+            
+            let perc = (ovos / aves) * 100;
+            let msg = "";
+            
+            if(perc >= 85) msg = "🔥 EXCELENTE! Está no padrão Embrapa 051.";
+            else if(perc >= 70) msg = "👍 BOM. Verifique a nutrição.";
+            else msg = "⚠️ ALERTA! Cheque doenças ou falta de luz.";
+            
+            document.getElementById('resultado').innerHTML = `Produtividade: ${perc.toFixed(1)}% <br> ${msg}`;
+        }
+
+        function calcularLuz() {
+            let sol = document.getElementById('sol').value;
+            let extra = 16 - sol;
+            if(extra <= 0) {
+                document.getElementById('resLuz').innerHTML = "Luz natural suficiente!";
+            } else {
+                document.getElementById('resLuz').innerHTML = `💡 Ligue a luz artificial por mais ${extra} horas.`;
+            }
+        }
+    </script>
+</body>
+</html>
